@@ -11,7 +11,7 @@ let mode="gate", player="", names=[],data={posts:[],ratings:[],currentWeek:curre
 const validUrl=url=>{try{return ["http:","https:"].includes(new URL(url).protocol)}catch{return false}};
 function readDemo(){try{return JSON.parse(localStorage.getItem("timeline-demo-data")||"null")||{posts:[],ratings:[],currentWeek:currentWeek()}}catch{return {posts:[],ratings:[],currentWeek:currentWeek()}}}
 function saveDemo(){localStorage.setItem("timeline-demo-data",JSON.stringify(data))}
-async function rpc(action,payload={}){let r=await fetch(C.supabaseUrl.replace(/\/$/,"")+"/rest/v1/rpc/league_api",{method:"POST",headers:{"apikey":C.publishableKey,"Content-Type":"application/json"},body:JSON.stringify({access_code:accessCode,operation:action,payload})});let body=await r.json();if(!r.ok)throw Error(body.message||"Could not connect to league");if(body.error)throw Error(body.error);return body}
+async function rpc(action,payload={}){let r=await fetch(C.supabaseUrl.replace(/\/$/,"")+"/functions/v1/timeline-league",{method:"POST",headers:{"apikey":C.publishableKey,"Content-Type":"application/json"},body:JSON.stringify({access_code:accessCode,operation:action,payload})});let body=await r.json();if(!r.ok)throw Error(body.message||"Could not connect to league");if(body.error)throw Error(body.error);return body}
 async function refresh(){if(mode!=="live")return;try{const d=await rpc("read");data=d;names=d.players;player=d.player;render()}catch(e){message=e.message;render()}}
 function avatar(n){return '<span class="avatar" style="--avatar:'+colors[Math.max(0,names.indexOf(n))%5]+'">'+esc(n[0]||"?")+'</span>'}
 function user(n){return avatar(n)+" <b>"+esc(n)+"</b>"}

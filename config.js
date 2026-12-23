@@ -1,3 +1,1 @@
-// Only the Supabase project URL and publishable key belong here.
-// Never put a service_role secret, database password, or player access code in this public file.
-window.LEAGUE_CONFIG = { supabaseUrl: "", publishableKey: "" };
+window.LEAGUE_CONFIG = {"supabaseUrl": "https://omgrxaottotbrtqjacop.supabase.co", "publishableKey": "sb_publishable_QNkmdGiHAp4KxhMr3HI_Ig_V_nad_KT"};
